@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>収益リンクかんたん設定ツール | くらしの損益・手取り計算ラボ</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">円</span>
+        <span>
+          <span class="brand-title" style="display:block;">収益リンクかんたん設定ツール</span>
+          <span class="brand-sub">専門知識ゼロ・ブラウザだけで収益リンクを有効化</span>
+        </span>
+      </a>
+      <a href="./index.html" class="btn">← サイトに戻る</a>
+    </div>
+  </header>
+
+  <main class="container" style="max-width: 780px;">
+    <section class="hero">
+      <h1>自分の紹介リンクを、コピペだけで反映する。</h1>
+      <p>Amazonアソシエイトや楽天アフィリエイト、投げ銭（OFUSEなど）のIDが取れたら、下の欄に入れてボタンを押すだけ。Antigravity がなくても、これからずっとご自身だけで更新できます。</p>
+    </section>
+
+    <div class="card">
+      <div class="field">
+        <label class="field-label" for="cfg-amazon">Amazonアソシエイト トラッキングID <span class="field-hint">任意</span></label>
+        <input class="input" id="cfg-amazon" type="text" placeholder="例: yourname-22">
+      </div>
+      <div class="field">
+        <label class="field-label" for="cfg-rakuten">楽天アフィリエイトID（またはURL） <span class="field-hint">任意</span></label>
+        <input class="input" id="cfg-rakuten" type="text" placeholder="例: 12345678.abcdefgh.12345678.abcdefgh">
+      </div>
+      <div class="field">
+        <label class="field-label" for="cfg-tip">応援・投げ銭ページのURL（OFUSE / Buy Me a Coffee / note） <span class="field-hint">任意</span></label>
+        <input class="input" id="cfg-tip" type="url" placeholder="例: https://ofuse.me/yourname">
+      </div>
+      <div class="field">
+        <label class="field-label" for="cfg-pr-title">おすすめPR枠のタイトル（A8.net等） <span class="field-hint">任意</span></label>
+        <input class="input" id="cfg-pr-title" type="text" placeholder="例: 無料FP相談で固定費と保険を見直す">
+      </div>
+      <div class="field">
+        <label class="field-label" for="cfg-pr-desc">おすすめPR枠の説明文 <span class="field-hint">任意</span></label>
+        <input class="input" id="cfg-pr-desc" type="text" placeholder="例: スマホから最短1分で予約できます。">
+      </div>
+      <div class="field">
+        <label class="field-label" for="cfg-pr-url">おすすめPR枠のリンクURL <span class="field-hint">任意</span></label>
+        <input class="input" id="cfg-pr-url" type="url" placeholder="例: https://px.a8.net/...">
+      </div>
+
+      <div class="btn-row" style="margin-top: 20px;">
+        <button class="btn btn-primary" type="button" id="gen-btn">1. 設定コードを作ってコピー</button>
+        <a class="btn" href="https://github.com/meiji1129boc-hash/kurashi-tools/edit/main/site-config.js" target="_blank" rel="noopener noreferrer">2. GitHubの編集画面を開く →</a>
+        <span class="copy-toast" id="copy-msg"></span>
+      </div>
+
+      <div class="field" style="margin-top: 18px;">
+        <label class="field-label" for="cfg-output">生成された site-config.js（GitHubの画面に全選択で上書き貼り付け）</label>
+        <textarea class="input mono" id="cfg-output" rows="12" readonly style="font-size: 12.5px; line-height: 1.5;"></textarea>
+      </div>
+
+      <div class="note-box" style="margin-top: 16px; margin-bottom: 0;">
+        <strong>反映手順（約1分）:</strong><br>
+        ① 「1. 設定コードを作ってコピー」を押す<br>
+        ② 「2. GitHubの編集画面を開く」を押す<br>
+        ③ 中身をすべて消して貼り付け、右上の緑ボタン <strong>「Commit changes...」→「Commit changes」</strong> を押す（約1〜2分で本番サイトに自動反映されます）
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function buildCode() {
+      const cfg = {
+        rakutenAffiliateId: document.getElementById('cfg-rakuten').value.trim(),
+        amazonAssociateTag: document.getElementById('cfg-amazon').value.trim(),
+        tipUrl: document.getElementById('cfg-tip').value.trim(),
+        featuredRecommendation: {
+          badge: 'おすすめ',
+          title: document.getElementById('cfg-pr-title').value.trim(),
+          description: document.getElementById('cfg-pr-desc').value.trim(),
+          url: document.getElementById('cfg-pr-url').value.trim()
+        }
+      };
+      return `// くらしの損益・手取り計算ラボ — 収益リンク設定ファイル\nwindow.SITE_CONFIG = ${JSON.stringify(cfg, null, 2)};\n`;
+    }
+
+    const out = document.getElementById('cfg-output');
+    out.value = buildCode();
+
+    document.querySelectorAll('input').forEach((el) => {
+      el.addEventListener('input', () => {
+        out.value = buildCode();
+      });
+    });
+
+    document.getElementById('gen-btn').addEventListener('click', async () => {
+      const code = buildCode();
+      out.value = code;
+      try {
+        await navigator.clipboard.writeText(code);
+        document.getElementById('copy-msg').textContent = 'コピーしました！';
+      } catch {
+        out.select();
+        document.execCommand('copy');
+        document.getElementById('copy-msg').textContent = 'コピーしました！';
+      }
+      setTimeout(() => {
+        document.getElementById('copy-msg').textContent = '';
+      }, 3000);
+    });
+  </script>
+</body>
+</html>

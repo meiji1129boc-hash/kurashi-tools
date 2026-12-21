@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://meiji1129boc-hash.github.io/kurashi-tools/sitemap.xml
