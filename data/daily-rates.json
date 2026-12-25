@@ -1,37 +1,37 @@
 {
-  "updatedAt": "2026-12-24",
-  "rateDate": "2026-12-23",
+  "updatedAt": "2026-12-25",
+  "rateDate": "2026-12-24",
   "source": "Frankfurter (ECB参考レート)",
-  "usdJpy": 161.76,
-  "eurJpy": 172.73,
+  "usdJpy": 161.95,
+  "eurJpy": 173.2,
   "usdServices": [
     {
       "name": "ChatGPT Plus",
       "category": "AI",
       "usd": 20,
-      "jpyMonthly": 3235,
-      "jpyYearly": 38822
+      "jpyMonthly": 3239,
+      "jpyYearly": 38868
     },
     {
       "name": "Claude Pro",
       "category": "AI",
       "usd": 20,
-      "jpyMonthly": 3235,
-      "jpyYearly": 38822
+      "jpyMonthly": 3239,
+      "jpyYearly": 38868
     },
     {
       "name": "GitHub Copilot",
       "category": "開発",
       "usd": 10,
-      "jpyMonthly": 1618,
-      "jpyYearly": 19411
+      "jpyMonthly": 1620,
+      "jpyYearly": 19434
     },
     {
       "name": "Notion Plus / クラウド系",
       "category": "業務",
       "usd": 10,
-      "jpyMonthly": 1618,
-      "jpyYearly": 19411
+      "jpyMonthly": 1620,
+      "jpyYearly": 19434
     }
   ]
 }
